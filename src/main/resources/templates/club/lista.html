@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><title>Clubes</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>body{background:#f1f5f9} .table th{white-space:nowrap}</style>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-primary mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}"><i class="bi bi-house me-1"></i>Inicio</a>
+        <a class="btn btn-outline-light btn-sm" th:href="@{/clubes/nuevo}">
+            <i class="bi bi-plus-circle me-1"></i>Nuevo Club
+        </a>
+    </div>
+</nav>
+<div class="container-fluid px-4">
+    <div th:if="${exito}" class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle me-1"></i><span th:text="${exito}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            <i class="bi bi-shield-fill-check me-1"></i>Clubes
+            <span class="badge bg-light text-primary ms-2" style="font-size:.68rem">Entidad central</span>
+            <span class="float-end badge bg-light text-primary" th:text="${#lists.size(clubes)} + ' registros'"></span>
+        </div>
+        <div class="card-body p-0">
+            <div th:if="${#lists.isEmpty(clubes)}" class="text-center py-5 text-muted">
+                <i class="bi bi-inbox fs-1 d-block mb-2"></i>No hay clubes registrados.
+                <a th:href="@{/clubes/nuevo}" class="d-block mt-2">Crear el primero</a>
+            </div>
+            <div th:unless="${#lists.isEmpty(clubes)}" class="table-responsive">
+                <table class="table table-hover table-bordered mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Ciudad</th>
+                            <th><span class="badge bg-info text-dark">@OneToOne</span> Entrenador</th>
+                            <th><span class="badge bg-warning text-dark">@ManyToOne</span> Asociación</th>
+                            <th><span class="badge bg-success">@OneToMany</span> Jugadores</th>
+                            <th><span class="badge bg-danger">@ManyToMany</span> Competiciones</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="c : ${clubes}">
+                            <td><span class="badge bg-primary" th:text="${c.id}"></span></td>
+                            <td class="fw-semibold" th:text="${c.nombre}"></td>
+                            <td th:text="${c.ciudad}"></td>
+                            <td>
+                                <span th:if="${c.entrenador != null}"
+                                      th:text="${c.entrenador.nombre + ' ' + c.entrenador.apellido}"></span>
+                                <span th:unless="${c.entrenador != null}" class="text-muted">—</span>
+                            </td>
+                            <td>
+                                <span th:if="${c.asociacion != null}" th:text="${c.asociacion.nombre}"></span>
+                                <span th:unless="${c.asociacion != null}" class="text-muted">—</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-success" th:text="${#lists.size(c.jugadores)} + ' jug.'"></span>
+                            </td>
+                            <td>
+                                <span th:each="comp : ${c.competiciones}"
+                                      class="badge bg-danger me-1 mb-1" th:text="${comp.nombre}"></span>
+                                <span th:if="${#lists.isEmpty(c.competiciones)}" class="text-muted">—</span>
+                            </td>
+                            <td class="text-center" style="white-space:nowrap">
+                                <a th:href="@{/clubes/detalle/{id}(id=${c.id})}" class="btn btn-sm btn-info me-1" title="Ver detalle">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+                                <a th:href="@{/clubes/editar/{id}(id=${c.id})}" class="btn btn-sm btn-warning me-1" title="Editar">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                                <a th:href="@{/clubes/eliminar/{id}(id=${c.id})}"
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('¿Eliminar este club y todas sus relaciones?')"
+                                   title="Eliminar">
+                                    <i class="bi bi-trash-fill"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
