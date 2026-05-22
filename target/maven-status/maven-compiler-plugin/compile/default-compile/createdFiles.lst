@@ -1,0 +1,16 @@
+com\quiz\app\entidades\Competicion.class
+com\quiz\app\controlador\EntrenadorController.class
+com\quiz\app\controlador\CompeticionController.class
+com\quiz\app\entidades\Asociacion.class
+com\quiz\app\controlador\AsociacionController.class
+com\quiz\app\controlador\JugadorController.class
+com\quiz\app\entidades\Entrenador.class
+com\quiz\app\repositorio\JugadorRepository.class
+com\quiz\app\repositorio\CompeticionRepository.class
+com\quiz\app\entidades\Club.class
+com\quiz\app\repositorio\EntrenadorRepository.class
+com\quiz\app\controlador\ClubController.class
+com\quiz\app\entidades\Jugador.class
+com\quiz\app\repositorio\ClubRepository.class
+com\quiz\app\QuizApplication.class
+com\quiz\app\repositorio\AsociacionRepository.class
